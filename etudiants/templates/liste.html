@@ -5,13 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'etudiants/liste.css' %}">
+    <link rel="stylesheet" href="{% static 'etudiants/liste.css' %}?v=10">
     <title>Listes des etudiants</title>
 </head>
 <body>
     <div class="container">
         <h1>Listes des etudiants</h1>
-        <form method="get" class="search_form">
+        <form method="get" class="search-form">
             <input type="text" name="d" placeholder="Rechercher..." value="{{query}}">
             <button type="submit">🔍</button>
         </form>

@@ -14,7 +14,7 @@ body {
     max-width:1000px; 
     margin:40px auto; 
     padding:20px; 
-    background:#fff; 
+    background: linear-gradient(45deg, #534f4f, #10e0d6);
     border-radius:10px; 
 }
 h1 { 
@@ -24,7 +24,7 @@ h1 {
  }
 .top-bar {
      display:flex; 
-     justify-content:space-between; 
+     justify-content:space-around; 
      margin-bottom:15px;
 }
 .btn-add { 
@@ -65,7 +65,8 @@ table th {
 }
 .search-form { 
     display:flex; 
-    justify-content:flex-end; 
+    justify-content:center; 
+    align-items: center;
     margin-bottom:120px; 
 }
 .search-form input[type="text"] { 
@@ -81,4 +82,5 @@ table th {
     border-radius:5px; 
     background:#2196F3; 
     color:white; 
-    cursor:pointer; }
+    cursor:pointer; 
+}
