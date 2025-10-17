@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'etudiants/liste.css' %}">
+    <title>Listes des etudiants</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Listes des etudiants</h1>
+        <form method="get" class="search_form">
+            <input type="text" name="d" placeholder="Rechercher..." value="{{query}}">
+            <button type="submit">🔍</button>
+        </form>
+        <div class="top-bar">
+            <a href="{% url 'ajouter_etudiant' %}" class="btn-add">Ajouter</a>
+            <span>Moyenne générale : {{ moyenne_generale|floatformat:2 }}</span>
+        </div>
+        {% if etudiants %}
+           <table>
+                <thead>
+                    <tr>
+                        <th>Prénom</th>
+                        <th>Nom</th>
+                        <th>Filière</th>
+                        <th>Moyenne</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in etudiants %}
+                    <tr>
+                        <td>{{ e.prenom }}</td>
+                        <td>{{ e.nom }}</td>
+                        <td>{{ e.filiere }}</td>
+                        <td>{{ e.moyenne }}</td>
+                        <td>
+                            <a href="{% url 'modifier_etudiant' e.id %}" class="btn-modify">Modifier</a>
+                            <a href="{% url 'supprimer_etudiant' e.id %}" class="btn-delete">Supprimer</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+        <p>Aucun étudiant trouvé.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
